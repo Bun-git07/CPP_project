@@ -223,6 +223,9 @@ public:
         while (!history.empty())
             history.pop();
     }
+    const CPU &get_cpu() const { return cpu; }
+    queue<string> get_queue_copy() const { return q; }
+    stack<CPU> get_history_copy() const { return history; }
 };
 
 #endif

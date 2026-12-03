@@ -1,0 +1,1199 @@
+1. Which flags are affected by data transfer instructions like MOV and MVI?
+   A) All 5 flags
+   B) Only Zero and Carry
+   C) None
+   D) Only Sign and Parity
+
+2. If Register A = 05H and B = 0AH, what is A after 'ADD B'?
+   A) 0FH
+   B) 15H
+   C) 05H
+   D) 00H
+
+3. Which flag is NOT affected by the INR (Increment) instruction?
+   A) Zero (Z)
+   B) Sign (S)
+   C) Parity (P)
+   D) Carry (CY)
+
+4. How many bytes does 'MVI A, 25H' occupy in memory?
+   A) 1 byte
+   B) 2 bytes
+   C) 3 bytes
+   D) 4 bytes
+
+5. What does 'XCHG' do in the 8085 microprocessor?
+   A) Clears Register A
+   B) Swaps BC with DE
+   C) Swaps HL with DE
+   D) Halts the CPU
+
+6. If A = E9H, what are the S and P flags after 'ADI 80H'?
+   A) S = 0, P = 0
+   B) S = 0, P = 1
+   C) S = 1, P = 0
+   D) S = 1, P = 1
+
+7. If A = 80H, what is A after 'ADI 7FH'?
+   A) FFH
+   B) 01H
+   C) 00H
+   D) B4H
+
+8. What is the 2's complement of 51H?
+   A) AEH
+   B) 51H
+   C) ADH
+   D) AFH
+
+9. If A = FFH and CY = 0, what is A after 'RAL'?
+   A) FFH
+   B) FEH
+   C) 7FH
+   D) 04H
+
+10. What does 'ADC B' compute?
+   A) A = A + B
+   B) A = A + CY
+   C) A = B + CY
+   D) A = A + B + CY
+
+11. If A = 87H, what is A after 'CMA'?
+   A) 78H
+   B) 79H
+   C) 87H
+   D) 43H
+
+12. What is the vector address of the TRAP interrupt?
+   A) 0024H
+   B) 002CH
+   C) 0034H
+   D) 003CH
+
+13. Which of these is a 1-byte instruction?
+   A) MOV A,B
+   B) MVI A,05H
+   C) JMP 2000H
+   D) STA 2050H
+
+14. If A = F3H and B = 9AH, what is A after 'SUB B'?
+   A) 59H
+   B) 8DH
+   C) A7H
+   D) 69H
+
+15. What is the opcode (in hex) of 'XRA B'?
+   A) A8H
+   B) 22H
+   C) 7EH
+   D) DBH
+
+16. What is the 2's complement of E4H?
+   A) 1BH
+   B) E4H
+   C) 1CH
+   D) 1AH
+
+17. Does 'CMP B' change the accumulator?
+   A) No, A is unchanged
+   B) Yes, A = A - B
+   C) Yes, A = B
+   D) Only when A = B
+
+18. An instruction 'CPI 40H' is stored at 2035H. At what address is the next instruction stored?
+   A) 2037H
+   B) 2036H
+   C) 2038H
+   D) 2039H
+
+19. What does 'LHLD 2050H' do?
+   A) Loads H from 2050H and L from 2051H
+   B) Loads HL with the value 2050H
+   C) Stores HL at 2050H
+   D) Loads L from 2050H and H from 2051H
+
+20. How many general-purpose 8-bit registers does the 8085 have besides the accumulator?
+   A) 6
+   B) 4
+   C) 7
+   D) 8
+
+21. Which jump is taken when the Zero flag is 1?
+   A) JNZ
+   B) JC
+   C) JZ
+   D) JP
+
+22. What is the purpose of the READY pin?
+   A) Starts the program
+   B) Resets the CPU
+   C) Signals an interrupt
+   D) Lets slow memory or peripherals extend the bus cycle with wait states
+
+23. What does 'RET' do?
+   A) Pushes PC onto the stack
+   B) Pops the return address from the stack into the PC
+   C) Jumps to 0000H
+   D) Loads PC from HL
+
+24. What does 'PUSH B' store on the stack?
+   A) Registers A and flags, and SP decreases by 2
+   B) Only B, and SP decreases by 1
+   C) Registers B and C, and SP decreases by 2
+   D) Registers B and C, and SP increases by 2
+
+25. What is the purpose of the ALE signal?
+   A) Enables the interrupt system
+   B) Signals a memory write
+   C) Latches the lower-order address from the multiplexed AD0-AD7 lines
+   D) Resets the CPU
+
+26. How many T-states does 'SPHL' take on the 8085?
+   A) 6
+   B) 7
+   C) 13
+   D) 16
+
+27. If A = 01H and B = 2DH, what are CY and Z after 'CMP B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+28. What is the purpose of the HOLD pin?
+   A) Halts the program permanently
+   B) Requests the CPU to release the buses for DMA
+   C) Resets the CPU
+   D) Masks interrupts
+
+29. Which addressing mode does 'MOV A,M' use?
+   A) Immediate
+   B) Direct
+   C) Implied
+   D) Register indirect
+
+30. When is the Parity flag set?
+   A) When the result has an odd number of 1 bits
+   B) When the result has an even number of 1 bits
+   C) When the result is zero only
+   D) When there is a carry out
+
+31. What does 'LDAX B' do?
+   A) Loads A from the memory address held in BC
+   B) Loads BC from the address in A
+   C) Loads A with the contents of B
+   D) Loads A from the address in HL
+
+32. What is the vector address of RST 7.5?
+   A) 0024H
+   B) 002CH
+   C) 003CH
+   D) 0034H
+
+33. If HL = 20FFH, what is HL after 'DCX H'?
+   A) 2100H
+   B) 20FDH
+   C) 20FEH
+   D) 1FFFH
+
+34. How many T-states does this program need in total: 'XTHL; LDA 2050H; MVI B,12H; HLT'?
+   A) 40
+   B) 41
+   C) 42
+   D) 43
+
+35. What does 'PUSH PSW' store on the stack?
+   A) The PC and SP
+   B) Registers H and L
+   C) Registers B and C
+   D) The accumulator and the flag register
+
+36. If A = BBH, what is A after 'CMA'?
+   A) 45H
+   B) BBH
+   C) 44H
+   D) 5DH
+
+37. If A = BAH and B = 46H, what are CY and Z after 'ADD B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+38. What is a T-state?
+   A) One machine cycle
+   B) One instruction
+   C) One clock period of the processor
+   D) One byte transfer
+
+39. What does the SIM instruction do?
+   A) Stores immediate to memory
+   B) Sets interrupt masks and sends serial output through SOD
+   C) Subtracts immediate
+   D) Swaps index and memory
+
+40. Which flag is set after 'CMP B' when A < B?
+   A) Zero (Z)
+   B) Carry (CY)
+   C) Parity (P)
+   D) Auxiliary Carry (AC)
+
+41. What does 'INR M' do?
+   A) Increments HL
+   B) Increments register M
+   C) Increments the byte in the memory location addressed by HL
+   D) Increments A
+
+42. If A = 17H, what are the S and P flags after 'ADI F0H'?
+   A) S = 0, P = 0
+   B) S = 0, P = 1
+   C) S = 1, P = 0
+   D) S = 1, P = 1
+
+43. At an internal clock of 6 MHz, how long does 'DAD B' take to execute?
+   A) 1.67 us
+   B) 2 us
+   C) 2.17 us
+   D) 3 us
+
+44. What does 'DAD H' do?
+   A) HL = HL + HL
+   B) HL = HL + A
+   C) H = H + L
+   D) HL = HL + 1
+
+45. If A = 80H, what is A after 'RLC'?
+   A) 40H
+   B) 01H
+   C) 00H
+   D) B9H
+
+46. When does 'JNZ' jump?
+   A) When Z = 0
+   B) When Z = 1
+   C) When CY = 1
+   D) When S = 1
+
+47. If A = 0FH and B = 0FH, what are CY and Z after 'CMP B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+48. After 'ANA B', what are the CY and AC flags?
+   A) CY = 1, AC = 0
+   B) CY = 0, AC = 1
+   C) CY = 0, AC = 0
+   D) CY = 1, AC = 1
+
+49. What does CMC do?
+   A) Complements the accumulator
+   B) Clears the Carry flag
+   C) Complements the Carry flag
+   D) Compares memory with the accumulator
+
+50. What does SPHL do?
+   A) Copies SP into HL
+   B) Swaps SP and PC
+   C) Pushes HL onto the stack
+   D) Copies HL into the Stack Pointer
+
+51. How many bytes does 'LXI SP,FFFFH' occupy?
+   A) 3 bytes
+   B) 1 byte
+   C) 2 bytes
+   D) 4 bytes
+
+52. How many T-states does this program need in total: 'LXI H,2050H; CPI 40H; EI; HLT'?
+   A) 23
+   B) 24
+   C) 25
+   D) 26
+
+53. If A = 0FH, what are the S and P flags after 'ADI 7FH'?
+   A) S = 0, P = 0
+   B) S = 0, P = 1
+   C) S = 1, P = 0
+   D) S = 1, P = 1
+
+54. How many T-states does 'DCR B' take on the 8085?
+   A) 4
+   B) 5
+   C) 6
+   D) 18
+
+55. If A = FFH and B = 53H, what is A after 'ORA B'?
+   A) 53H
+   B) ACH
+   C) FFH
+   D) 52H
+
+56. What does HLT do?
+   A) Clears all registers
+   B) Stops execution until a reset or an interrupt occurs
+   C) Jumps to 0000H
+   D) Skips the next instruction
+
+57. If A = 12H and B = 0FH, what are CY and Z after 'ADD B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+58. What is the opcode (in hex) of 'RAR'?
+   A) EBH
+   B) CDH
+   C) E6H
+   D) 1FH
+
+59. If A = 0EH and B = F0H, what is A after 'ANA B'?
+   A) FEH
+   B) 01H
+   C) 0EH
+   D) 00H
+
+60. How many T-states does 'INR A' take on the 8085?
+   A) 4
+   B) 5
+   C) 16
+   D) 18
+
+61. If C = 1DH, what is C after 'DCR C'?
+   A) 1EH
+   B) 1BH
+   C) 1CH
+   D) 1DH
+
+62. If SP = FFFEH, what is SP after 2 PUSH instructions?
+   A) FFFCH
+   B) 0002H
+   C) FFF9H
+   D) FFFAH
+
+63. Which instruction disables the maskable interrupts?
+   A) EI
+   B) HLT
+   C) DI
+   D) NOP
+
+64. Which instruction has the opcode B0H?
+   A) ORA B
+   B) MOV B,A
+   C) CMP B
+   D) DCR A
+
+65. What does 'RAL' do?
+   A) Rotates A left; bit 7 goes to bit 0 only
+   B) Rotates A right through Carry
+   C) Rotates A left through the Carry flag
+   D) Shifts A left logically
+
+66. Which instruction clears the accumulator?
+   A) ANA A
+   B) XRA A
+   C) ORA A
+   D) CMA
+
+67. Which instruction has the opcode A0H?
+   A) MOV A,M
+   B) ANA B
+   C) LXI D,addr
+   D) STA addr
+
+68. When is the Sign flag set?
+   A) When the result is zero
+   B) When there is a carry out
+   C) When bit 7 of the result is 1
+   D) When the result has even parity
+
+69. What is the Program Counter value right after RESET IN?
+   A) FFFFH
+   B) 0100H
+   C) 0020H
+   D) 0000H
+
+70. Which flags are affected by INX and DCX?
+   A) All five flags
+   B) Only Zero
+   C) None
+   D) Only Carry
+
+71. What is the register pair PSW made of?
+   A) B and C
+   B) H and L
+   C) SP and PC
+   D) Accumulator and flag register
+
+72. What does 'CALL' do?
+   A) Jumps without saving anything
+   B) Pops the stack into PC
+   C) Loads PC from HL
+   D) Pushes the return address onto the stack and jumps to the subroutine
+
+73. An instruction 'DCR M' is stored at 20ECH. At what address is the next instruction stored?
+   A) 20EEH
+   B) 20EFH
+   C) 20F0H
+   D) 20EDH
+
+74. What does 'STAX D' do?
+   A) Stores DE at the address in A
+   B) Stores A at the memory address held in DE
+   C) Stores D into A
+   D) Stores A at the address in HL
+
+75. If A = 10H, what is A after 'ADI 0CH'?
+   A) 04H
+   B) 1DH
+   C) 00H
+   D) 1CH
+
+76. If B = 01H, what is B after 'DCR B'?
+   A) 02H
+   B) FFH
+   C) 00H
+   D) 01H
+
+77. How many bytes of memory does this program occupy: 'RLC; NOP; PCHL; HLT'?
+   A) 2 bytes
+   B) 3 bytes
+   C) 4 bytes
+   D) 5 bytes
+
+78. When does 'JPO' jump?
+   A) When P = 0 (odd parity)
+   B) When P = 1
+   C) When S = 0
+   D) When CY = 0
+
+79. An instruction 'LHLD 2050H' is stored at 20CFH. At what address is the next instruction stored?
+   A) 20D0H
+   B) 20D2H
+   C) 20D1H
+   D) 20D3H
+
+80. After RESET IN, the maskable interrupts are:
+   A) Enabled
+   B) Disabled
+   C) Enabled except INTR
+   D) Only RST 7.5 enabled
+
+81. Which of these is a 3-byte instruction?
+   A) MOV A,B
+   B) MVI A,05H
+   C) LDA 2050H
+   D) INR A
+
+82. If SP = 3000H, what is SP after 2 PUSH instructions?
+   A) 2FFEH
+   B) 2FFCH
+   C) 3004H
+   D) 2FFBH
+
+83. Which addressing mode does 'LDA 2050H' use?
+   A) Immediate
+   B) Direct
+   C) Register
+   D) Implied
+
+84. How many bytes of memory does this program occupy: 'STAX D; OUT 80H; STC; HLT'?
+   A) 2 bytes
+   B) 3 bytes
+   C) 4 bytes
+   D) 5 bytes
+
+85. What does 'SHLD 3000H' do?
+   A) Stores H at 3000H and L at 3001H
+   B) Loads HL from 3000H
+   C) Shifts HL left by 3000H
+   D) Stores L at 3000H and H at 3001H
+
+86. If HL = 2FFFH, what is HL after 'INX H'?
+   A) 2FFEH
+   B) 3001H
+   C) 3000H
+   D) 30FFH
+
+87. Which pins are used for serial data communication in the 8085?
+   A) SID and SOD
+   B) TRAP and INTR
+   C) ALE and HOLD
+   D) S0 and S1
+
+88. Which flags are affected by CMA?
+   A) All five flags
+   B) None
+   C) Only Zero
+   D) Only Carry
+
+89. How many bytes does 'ADD M' occupy in memory?
+   A) 1 byte
+   B) 2 bytes
+   C) 3 bytes
+   D) 4 bytes
+
+90. When is the Auxiliary Carry flag set?
+   A) When there is a carry out of bit 7
+   B) When the result is zero
+   C) When there is a carry from bit 3 to bit 4
+   D) When the result is negative
+
+91. If A = 7FH and B = 00H, what is A after 'SUB B'?
+   A) 81H
+   B) 7EH
+   C) 7FH
+   D) 00H
+
+92. Which instruction enables the maskable interrupts?
+   A) EI
+   B) DI
+   C) SIM
+   D) RIM
+
+93. Which control signal pulses low to read from memory or I/O?
+   A) WR
+   B) ALE
+   C) HOLD
+   D) RD
+
+94. If A = 80H and B = F2H, what is A after 'ADD B'?
+   A) 8EH
+   B) 72H
+   C) F2H
+   D) 73H
+
+95. How many bytes of memory does this program occupy: 'XTHL; LDA 2050H; MVI B,12H; HLT'?
+   A) 4 bytes
+   B) 5 bytes
+   C) 6 bytes
+   D) 7 bytes
+
+96. Which addressing mode does 'MVI A,25H' use?
+   A) Register
+   B) Immediate
+   C) Direct
+   D) Indirect
+
+97. How many hardware interrupt inputs does the 8085 have?
+   A) 2
+   B) 5
+   C) 3
+   D) 8
+
+98. If A = 7FH and B = 14H, what is A after 'ANA B'?
+   A) 7FH
+   B) 14H
+   C) 6BH
+   D) 93H
+
+99. When does 'JP' jump?
+   A) When S = 0 (result positive)
+   B) When S = 1
+   C) When Z = 1
+   D) When P = 1
+
+100. Which register pair is normally used as the memory pointer?
+   A) BC
+   B) DE
+   C) SP
+   D) HL
+
+101. Which bit of the flag register is the Carry flag?
+   A) D7
+   B) D0
+   C) D6
+   D) D4
+
+102. Which 8085 interrupt has the highest priority?
+   A) INTR
+   B) RST 5.5
+   C) TRAP
+   D) RST 7.5
+
+103. When does 'JC' jump?
+   A) When CY = 0
+   B) When CY = 1
+   C) When Z = 1
+   D) When S = 1
+
+104. What does CMA do?
+   A) Complements the Carry flag
+   B) Complements every bit of the accumulator
+   C) Clears the accumulator
+   D) Compares memory with A
+
+105. Which of these is NOT a flag in the 8085?
+   A) Sign (S)
+   B) Auxiliary Carry (AC)
+   C) Parity (P)
+   D) Overflow (OV)
+
+106. If A = 7FH and B = FCH, what is A after 'SUB B'?
+   A) 7BH
+   B) 7DH
+   C) 83H
+   D) 82H
+
+107. Which addressing mode does 'CMA' use?
+   A) Immediate
+   B) Implied
+   C) Direct
+   D) Register
+
+108. Which of these is a valid register pair for PUSH?
+   A) H
+   B) A
+   C) M
+   D) PC
+
+109. If A = 80H and B = 92H, what is A after 'ADD B'?
+   A) 12H
+   B) EEH
+   C) 92H
+   D) 13H
+
+110. How many flags does the 8085 have?
+   A) 3
+   B) 6
+   C) 8
+   D) 5
+
+111. Which of these instructions affects only the Carry flag?
+   A) ADD B
+   B) INR B
+   C) ANA B
+   D) DAD B
+
+112. To which address does 'RST 7' transfer control?
+   A) 0038H
+   B) 0070H
+   C) 0007H
+   D) 0040H
+
+113. Which 8085 lines are time-multiplexed between address and data?
+   A) A8-A15
+   B) S0 and S1
+   C) SID and SOD
+   D) AD0-AD7
+
+114. What does XTHL do?
+   A) Swaps HL with DE
+   B) Exchanges registers H and L
+   C) Exchanges HL with the top two bytes of the stack
+   D) Pops HL into DE
+
+115. After 'ORA B' or 'XRA B', what are the CY and AC flags?
+   A) Both are set to 1
+   B) CY = 1, AC = 0
+   C) Both are reset to 0
+   D) CY = 0, AC = 1
+
+116. At an internal clock of 6 MHz, how long does 'HLT' take to execute?
+   A) 0.83 us
+   B) 1 us
+   C) 1.17 us
+   D) 3 us
+
+117. When is the Carry flag set by an addition?
+   A) When there is a carry out of bit 7
+   B) When there is a carry from bit 3 to bit 4
+   C) When the result is zero
+   D) When bit 7 is 1
+
+118. What does 'ORA A' do?
+   A) Clears A
+   B) Complements A
+   C) Doubles A
+   D) Leaves A unchanged but updates the flags and clears CY
+
+119. An instruction 'MOV M,A' is stored at 2055H. At what address is the next instruction stored?
+   A) 2057H
+   B) 2058H
+   C) 2056H
+   D) 2059H
+
+120. If A = DDH and CY = 1, what is A after 'RAL'?
+   A) BBH
+   B) EEH
+   C) BAH
+   D) CBH
+
+121. What does the Program Counter (PC) hold?
+   A) The result of the last operation
+   B) The address of the next instruction to fetch
+   C) The address of the top of the stack
+   D) The current opcode
+
+122. When does 'JM' jump?
+   A) When S = 0
+   B) When Z = 0
+   C) When S = 1 (result negative)
+   D) When CY = 1
+
+123. How many bits wide is the data bus of the 8085?
+   A) 4 bits
+   B) 16 bits
+   C) 8 bits
+   D) 32 bits
+
+124. What is the maximum memory the 8085 can address directly?
+   A) 64 KB
+   B) 256 bytes
+   C) 16 KB
+   D) 1 MB
+
+125. Which instruction performs a 16-bit addition?
+   A) ADD
+   B) ADC
+   C) DAD
+   D) INX
+
+126. Which addressing mode does 'MOV A,B' use?
+   A) Immediate
+   B) Direct
+   C) Implied
+   D) Register
+
+127. What does 'RAR' do?
+   A) Rotates A right; bit 0 goes to bit 7 only
+   B) Rotates A right through the Carry flag
+   C) Rotates A left through Carry
+   D) Shifts A right arithmetically
+
+128. If A = CBH and B = 64H, what are CY and Z after 'CMP B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+129. If A = FFH and B = 01H, what are CY and Z after 'ADD B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+130. Which flag is set after 'CMP B' when A = B?
+   A) Carry (CY)
+   B) Zero (Z)
+   C) Sign (S)
+   D) Interrupt flag
+
+131. How many I/O ports can IN and OUT address?
+   A) 256
+   B) 64
+   C) 16
+   D) 65536
+
+132. Which bit of the flag register is the Sign flag?
+   A) D6
+   B) D7
+   C) D4
+   D) D0
+
+133. What does 'IN 80H' do?
+   A) Writes A to port 80H
+   B) Loads A with the value 80H
+   C) Reads a byte from I/O port 80H into A
+   D) Increments memory location 80H
+
+134. If A = 8DH, what is A after 'ADI 67H'?
+   A) 26H
+   B) EAH
+   C) EFH
+   D) F4H
+
+135. What does 'STA 2050H' do?
+   A) Loads A from 2050H
+   B) Stores HL at 2050H
+   C) Subtracts 2050H from A
+   D) Stores A at memory location 2050H
+
+136. To which address does the software instruction 'RST 3' transfer control?
+   A) 0003H
+   B) 0030H
+   C) 0008H
+   D) 0018H
+
+137. How many bits wide is the address bus of the 8085?
+   A) 8 bits
+   B) 12 bits
+   C) 32 bits
+   D) 16 bits
+
+138. How many bytes does 'LDA 2050H' occupy in memory?
+   A) 1 byte
+   B) 2 bytes
+   C) 3 bytes
+   D) 4 bytes
+
+139. If A = DFH, what is A after 'CMA'?
+   A) 21H
+   B) DFH
+   C) 20H
+   D) 6FH
+
+140. What does the RIM instruction do?
+   A) Rotates immediate
+   B) Resets only the interrupt mask
+   C) Reads immediate memory
+   D) Reads interrupt masks and serial input from SID into A
+
+141. What is the binary equivalent of E1H?
+   A) 00011110
+   B) 11100001
+   C) 10000111
+   D) 11100000
+
+142. What is an instruction cycle?
+   A) The time of one clock pulse
+   B) The time taken to fetch and execute one instruction
+   C) The time of one memory read only
+   D) The time to service one interrupt only
+
+143. In which direction does the 8085 stack grow?
+   A) Downward, towards lower addresses
+   B) Upward, towards higher addresses
+   C) It stays fixed
+   D) It alternates
+
+144. After 'LXI H,32F1H', what do the registers hold?
+   A) H = F1H, L = 32H
+   B) A = 32H, L = F1H
+   C) H = 32H, A = F1H
+   D) H = 32H, L = F1H
+
+145. After 'LXI H,4356H', what do the registers hold?
+   A) H = 43H, L = 56H
+   B) H = 56H, L = 43H
+   C) A = 43H, L = 56H
+   D) H = 43H, A = 56H
+
+146. Which control signal pulses low to write to memory or I/O?
+   A) RD
+   B) INTA
+   C) WR
+   D) READY
+
+147. Which flags does DCR affect?
+   A) All five flags
+   B) All flags except Carry
+   C) Only Zero
+   D) None
+
+148. If the 8085 uses a 6 MHz crystal, what is the internal operating frequency?
+   A) 3 MHz
+   B) 6 MHz
+   C) 12 MHz
+   D) 1.5 MHz
+
+149. If E = 2BH, what is E after 'INR E'?
+   A) 2AH
+   B) 2CH
+   C) 2DH
+   D) 2BH
+
+150. If B = 0EH, what is B after 'DCR B'?
+   A) 0FH
+   B) 0CH
+   C) 0EH
+   D) 0DH
+
+151. If A = BCH and B = 7FH, what is A after 'XRA B'?
+   A) C3H
+   B) 3CH
+   C) FFH
+   D) 3BH
+
+152. When is the Zero flag set?
+   A) When the result is negative
+   B) When there is a carry out
+   C) When the result is odd
+   D) When the result is zero
+
+153. If A = 72H and B = C5H, what are CY and Z after 'ADD B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+154. Which instruction subtracts with borrow?
+   A) SBB
+   B) SUB
+   C) ADC
+   D) DCR
+
+155. How many T-states does 'OUT 80H' take on the 8085?
+   A) 4
+   B) 6
+   C) 10
+   D) 12
+
+156. What is the vector address of RST 5.5?
+   A) 0024H
+   B) 0034H
+   C) 002CH
+   D) 003CH
+
+157. What power supply does the 8085 need?
+   A) +12 V
+   B) +5 V
+   C) -5 V
+   D) +3.3 V
+
+158. At an internal clock of 6 MHz, how long does 'DCX D' take to execute?
+   A) 0.67 us
+   B) 1 us
+   C) 1.17 us
+   D) 2.17 us
+
+159. What is the opcode fetch machine cycle of 'NOP'?
+   A) Opcode fetch plus memory read
+   B) Only an opcode fetch; no other machine cycle
+   C) Opcode fetch plus memory write
+   D) Opcode fetch plus I/O read
+
+160. If SP = 8000H, what is SP after 1 PUSH instruction?
+   A) 7FFFH
+   B) 7FFEH
+   C) 8002H
+   D) 7FFDH
+
+161. Which 8085 interrupt cannot be masked?
+   A) INTR
+   B) TRAP
+   C) RST 6.5
+   D) RST 5.5
+
+162. Which instruction compares A with an immediate byte?
+   A) CPI
+   B) CMP
+   C) SUI
+   D) ANI
+
+163. Which instruction increments a register pair?
+   A) INR
+   B) ADI
+   C) INX
+   D) DAD
+
+164. If HL = 2FFFH, what is HL after 'DCX H'?
+   A) 3000H
+   B) 2FFEH
+   C) 2FFDH
+   D) 2EFFH
+
+165. What is the vector address of RST 6.5?
+   A) 0024H
+   B) 002CH
+   C) 0034H
+   D) 003CH
+
+166. If A = F0H and B = F7H, what is A after 'SUB B'?
+   A) E7H
+   B) 07H
+   C) F8H
+   D) F9H
+
+167. Which instruction copies HL into the Program Counter?
+   A) SPHL
+   B) PCHL
+   C) XTHL
+   D) XCHG
+
+168. After 'LXI H,7F5DH', what do the registers hold?
+   A) H = 5DH, L = 7FH
+   B) A = 7FH, L = 5DH
+   C) H = 7FH, L = 5DH
+   D) H = 7FH, A = 5DH
+
+169. How many T-states does this program need in total: 'STAX D; OUT 80H; STC; HLT'?
+   A) 24
+   B) 26
+   C) 28
+   D) 30
+
+170. What is the binary equivalent of 00H?
+   A) 00000000
+   B) 11111111
+   C) 00000001
+   D) 10000000
+
+171. If A = EFH and B = 24H, what are CY and Z after 'CMP B'?
+   A) CY = 0, Z = 0
+   B) CY = 0, Z = 1
+   C) CY = 1, Z = 0
+   D) CY = 1, Z = 1
+
+172. At an internal clock of 4 MHz, how long does 'ADD M' take to execute?
+   A) 1.5 us
+   B) 1.75 us
+   C) 2.5 us
+   D) 3.25 us
+
+173. What does the IO/M signal indicate?
+   A) Whether the current operation addresses I/O or memory
+   B) The interrupt mask status
+   C) Serial data
+   D) The clock frequency
+
+174. After 'LXI H,2050H', what do the registers hold?
+   A) H = 50H, L = 20H
+   B) A = 20H, L = 50H
+   C) H = 00H, L = 2050H
+   D) H = 20H, L = 50H
+
+175. What is the 2's complement of 36H?
+   A) CAH
+   B) C9H
+   C) 36H
+   D) C8H
+
+176. How many bytes does 'INX H' occupy in memory?
+   A) 1 byte
+   B) 2 bytes
+   C) 3 bytes
+   D) 4 bytes
+
+177. How many bytes does 'ADI 05H' occupy in memory?
+   A) 1 byte
+   B) 2 bytes
+   C) 3 bytes
+   D) 4 bytes
+
+178. What is 01111111 in hexadecimal?
+   A) 80H
+   B) F7H
+   C) FEH
+   D) 7FH
+
+179. What does 'LDA 2050H' do?
+   A) Loads A with the value 2050H
+   B) Loads HL with 2050H
+   C) Loads A with the contents of memory location 2050H
+   D) Stores A at 2050H
+
+180. What does 'OUT 80H' do?
+   A) Writes A to I/O port 80H
+   B) Reads port 80H into A
+   C) Loads A with 80H
+   D) Clears port 80H
+
+181. What does 'M' mean in an instruction such as 'MOV A,M'?
+   A) The mask register
+   B) A multiplier
+   C) The mode register
+   D) The memory location whose address is in HL
+
+182. How many pins does the 8085 chip have?
+   A) 40
+   B) 28
+   C) 20
+   D) 64
+
+183. What does 'RLC' do?
+   A) Rotates A left through CY
+   B) Shifts A left inserting 0
+   C) Rotates A left; bit 7 goes to bit 0 and to CY
+   D) Rotates A right
+
+184. What does 'RRC' do?
+   A) Rotates A right through CY
+   B) Shifts A right inserting 0
+   C) Rotates A left
+   D) Rotates A right; bit 0 goes to bit 7 and to CY
+
+185. How many T-states does the opcode fetch machine cycle of most instructions take?
+   A) 2
+   B) 4
+   C) 3
+   D) 8
+
+186. Which bit of the flag register is the Zero flag?
+   A) D7
+   B) D4
+   C) D6
+   D) D2
+
+187. What does the Stack Pointer (SP) hold?
+   A) The address of the top of the stack
+   B) The address of the next instruction
+   C) The accumulator contents
+   D) The number of items on the stack
+
+188. Which instruction sets the Carry flag to 1?
+   A) CMC
+   B) CMA
+   C) RAL
+   D) STC
+
+189. How many T-states does this program need in total: 'STA 3000H; CMA; INX H; HLT'?
+   A) 27
+   B) 28
+   C) 29
+   D) 30
+
+190. If A = 00H, what is A after 'ADI F0H'?
+   A) 10H
+   B) F1H
+   C) F0H
+   D) 00H
+
+191. If A = 35H and B = 61H, what is A after 'ADD B'?
+   A) 96H
+   B) D4H
+   C) 54H
+   D) 75H
+
+192. If A = FFH, what are the S and P flags after 'ADI 88H'?
+   A) S = 0, P = 0
+   B) S = 0, P = 1
+   C) S = 1, P = 0
+   D) S = 1, P = 1
+
+193. Which register is the accumulator?
+   A) B
+   B) H
+   C) M
+   D) A
+
+194. How many bytes of memory does this program occupy: 'XRA A; LXI H,2050H; LDAX B; HLT'?
+   A) 5 bytes
+   B) 6 bytes
+   C) 7 bytes
+   D) 8 bytes
+
+195. When does 'JNC' jump?
+   A) When CY = 0
+   B) When CY = 1
+   C) When Z = 0
+   D) When P = 1
+
+196. Which flag is used internally by DAA and has no conditional jump instruction?
+   A) Auxiliary Carry (AC)
+   B) Zero (Z)
+   C) Carry (CY)
+   D) Sign (S)
+
+197. If A = B9H and B = 0FH, what is A after 'ADD B'?
+   A) AAH
+   B) B6H
+   C) BFH
+   D) C8H
+
+198. What does NOP do?
+   A) Nothing except use 4 T-states
+   B) Clears the accumulator
+   C) Resets the flags
+   D) Halts the CPU
+
+199. What is the purpose of the DAA instruction?
+   A) Doubles the accumulator
+   B) Adjusts A to a valid BCD value after a BCD addition
+   C) Decrements A and adjusts flags
+   D) Divides A by 10
+
+200. When does 'JPE' jump?
+   A) When P = 0
+   B) When S = 1
+   C) When P = 1 (even parity)
+   D) When Z = 0

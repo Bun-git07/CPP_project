@@ -1,0 +1,201 @@
+# Format: number | letter | index (start from 0) | correct option | explanation
+1 | C | 2 | None | Data transfer instructions never change any flag.
+2 | A | 0 | 0FH | 05H + 0AH = 0FH.
+3 | D | 3 | Carry (CY) | INR affects S, Z, AC and P but leaves CY unchanged.
+4 | B | 1 | 2 bytes | One byte for the opcode (3EH) and one byte for the data.
+5 | C | 2 | Swaps HL with DE | XCHG exchanges the contents of HL and DE.
+6 | B | 1 | S = 0, P = 1 | Result 69H = 01101001: bit 7 = 0, and it has 4 one-bits so P = 1.
+7 | A | 0 | FFH | 80H + 7FH = FFH, so A keeps the low byte FFH.
+8 | D | 3 | AFH | 1's complement AEH plus 1 = AFH.
+9 | B | 1 | FEH | Rotate left through carry: 11111111 with CY=0 gives 11111110.
+10 | D | 3 | A = A + B + CY | ADC = Add with Carry.
+11 | A | 0 | 78H | 10000111 complemented is 01111000 = 78H.
+12 | A | 0 | 0024H | TRAP vectors to 0024H.
+13 | A | 0 | MOV A,B | Register moves need only the opcode.
+14 | A | 0 | 59H | F3H - 9AH = 59H (modulo 256).
+15 | A | 0 | A8H | XRA B is encoded as A8H.
+16 | C | 2 | 1CH | 1's complement 1BH plus 1 = 1CH.
+17 | A | 0 | No, A is unchanged | CMP only updates the flags.
+18 | A | 0 | 2037H | CPI 40H is 2 byte(s) long, so the next address is 2035H + 2 = 2037H.
+19 | D | 3 | Loads L from 2050H and H from 2051H | Low byte comes from the lower address.
+20 | A | 0 | 6 | B, C, D, E, H and L.
+21 | C | 2 | JZ | JZ = Jump if Zero.
+22 | D | 3 | Lets slow memory or peripherals extend the bus cycle with wait states | The CPU waits while READY is low.
+23 | B | 1 | Pops the return address from the stack into the PC | RET restores the PC saved by CALL.
+24 | C | 2 | Registers B and C, and SP decreases by 2 | B goes to SP-1 and C to SP-2.
+25 | C | 2 | Latches the lower-order address from the multiplexed AD0-AD7 lines | ALE goes high during T1 so an external latch can capture A0-A7.
+26 | A | 0 | 6 | SPHL needs 6 T-states.
+27 | C | 2 | CY = 1, Z = 0 | CMP computes A - B without storing it: A < B, so CY = 1 and Z = 0.
+28 | B | 1 | Requests the CPU to release the buses for DMA | HLDA acknowledges the request.
+29 | D | 3 | Register indirect | The address is held in HL.
+30 | B | 1 | When the result has an even number of 1 bits | P = 1 means even parity.
+31 | A | 0 | Loads A from the memory address held in BC | LDAX works only with BC or DE.
+32 | C | 2 | 003CH | RST 7.5 vectors to 003CH.
+33 | C | 2 | 20FEH | 20FFH - 1 = 20FEH.
+34 | B | 1 | 41 | Add the T-states: 16 + 13 + 7 + 5 = 41.
+35 | D | 3 | The accumulator and the flag register | PSW = Program Status Word = A + flags.
+36 | C | 2 | 44H | 10111011 complemented is 01000100 = 44H.
+37 | D | 3 | CY = 1, Z = 1 | BAH + 46H = 100H: carry out = 1, 8-bit result 00H so Z = 1.
+38 | C | 2 | One clock period of the processor | Machine cycles are made of T-states.
+39 | B | 1 | Sets interrupt masks and sends serial output through SOD | SIM uses the accumulator to control masks and the SOD pin.
+40 | B | 1 | Carry (CY) | CMP subtracts internally; a borrow sets CY.
+41 | C | 2 | Increments the byte in the memory location addressed by HL | INR M works on memory.
+42 | A | 0 | S = 0, P = 0 | Result 07H = 00000111: bit 7 = 0, and it has 3 one-bits so P = 0.
+43 | A | 0 | 1.67 us | 10 T-states / 6 MHz = 1.67 us.
+44 | A | 0 | HL = HL + HL | DAD H doubles HL.
+45 | B | 1 | 01H | 10000000 rotated left = 00000001.
+46 | A | 0 | When Z = 0 | JNZ = Jump if Not Zero.
+47 | B | 1 | CY = 0, Z = 1 | CMP computes A - B without storing it: A = B, so CY = 0 and Z = 1.
+48 | B | 1 | CY = 0, AC = 1 | ANA always clears CY and sets AC.
+49 | C | 2 | Complements the Carry flag | CMC toggles CY.
+50 | D | 3 | Copies HL into the Stack Pointer | SPHL loads SP from HL.
+51 | A | 0 | 3 bytes | Opcode (31H) plus a 16-bit value.
+52 | D | 3 | 26 | Add the T-states: 10 + 7 + 4 + 5 = 26.
+53 | D | 3 | S = 1, P = 1 | Result 8EH = 10001110: bit 7 = 1, and it has 4 one-bits so P = 1.
+54 | A | 0 | 4 | DCR B needs 4 T-states.
+55 | C | 2 | FFH | ORA B performs a bitwise OR: 11111111 OR 01010011 = 11111111.
+56 | B | 1 | Stops execution until a reset or an interrupt occurs | The CPU enters the halt state.
+57 | A | 0 | CY = 0, Z = 0 | 12H + 0FH = 21H: carry out = 0, 8-bit result 21H so Z = 0.
+58 | D | 3 | 1FH | RAR is encoded as 1FH.
+59 | D | 3 | 00H | ANA B performs a bitwise AND: 00001110 AND 11110000 = 00000000.
+60 | A | 0 | 4 | INR A needs 4 T-states.
+61 | C | 2 | 1CH | 1DH - 1 = 1CH (wraps around at 00H; CY is not affected).
+62 | D | 3 | FFFAH | Each PUSH decrements SP by 2: FFFEH - 4 = FFFAH.
+63 | C | 2 | DI | DI resets the interrupt enable flip-flop.
+64 | A | 0 | ORA B | Opcode B0H is ORA B.
+65 | C | 2 | Rotates A left through the Carry flag | CY becomes bit 0 and bit 7 becomes the new CY.
+66 | B | 1 | XRA A | A XOR A = 00H.
+67 | B | 1 | ANA B | Opcode A0H is ANA B.
+68 | C | 2 | When bit 7 of the result is 1 | S copies the MSB of the result.
+69 | D | 3 | 0000H | Reset clears PC so execution starts at 0000H.
+70 | C | 2 | None | 16-bit increment/decrement leave the flags alone.
+71 | D | 3 | Accumulator and flag register | PSW is used with PUSH and POP.
+72 | D | 3 | Pushes the return address onto the stack and jumps to the subroutine | CALL = push PC, then load PC with the target.
+73 | D | 3 | 20EDH | DCR M is 1 byte(s) long, so the next address is 20ECH + 1 = 20EDH.
+74 | B | 1 | Stores A at the memory address held in DE | STAX works only with BC or DE.
+75 | D | 3 | 1CH | 10H + 0CH = 1CH, so A keeps the low byte 1CH.
+76 | C | 2 | 00H | 01H - 1 = 00H (wraps around at 00H; CY is not affected).
+77 | C | 2 | 4 bytes | Add the sizes: 1 + 1 + 1 + 1 = 4.
+78 | A | 0 | When P = 0 (odd parity) | JPO = Jump if Parity Odd.
+79 | B | 1 | 20D2H | LHLD 2050H is 3 byte(s) long, so the next address is 20CFH + 3 = 20D2H.
+80 | B | 1 | Disabled | Reset clears the interrupt enable flip-flop.
+81 | C | 2 | LDA 2050H | Opcode plus a 16-bit address.
+82 | B | 1 | 2FFCH | Each PUSH decrements SP by 2: 3000H - 4 = 2FFCH.
+83 | B | 1 | Direct | The instruction contains the memory address.
+84 | D | 3 | 5 bytes | Add the sizes: 1 + 2 + 1 + 1 = 5.
+85 | D | 3 | Stores L at 3000H and H at 3001H | L goes to the lower address, H to the next.
+86 | C | 2 | 3000H | 2FFFH + 1 = 3000H; the carry from L propagates into H.
+87 | A | 0 | SID and SOD | Serial Input Data and Serial Output Data.
+88 | B | 1 | None | CMA changes A but no flags.
+89 | A | 0 | 1 byte | ADD M is a 1-byte instruction.
+90 | C | 2 | When there is a carry from bit 3 to bit 4 | AC is the half-carry used for BCD.
+91 | C | 2 | 7FH | 7FH - 00H = 7FH (modulo 256).
+92 | A | 0 | EI | EI sets the interrupt enable flip-flop.
+93 | D | 3 | RD | RD is active low.
+94 | B | 1 | 72H | 80H + F2H = 172H, so A keeps 72H.
+95 | D | 3 | 7 bytes | Add the sizes: 1 + 3 + 2 + 1 = 7.
+96 | B | 1 | Immediate | The data is part of the instruction.
+97 | B | 1 | 5 | TRAP, RST 7.5, RST 6.5, RST 5.5 and INTR.
+98 | B | 1 | 14H | ANA B performs a bitwise AND: 01111111 AND 00010100 = 00010100.
+99 | A | 0 | When S = 0 (result positive) | JP = Jump if Plus.
+100 | D | 3 | HL | HL holds the address that 'M' refers to.
+101 | B | 1 | D0 | CY is the least significant bit.
+102 | C | 2 | TRAP | Priority order: TRAP, RST 7.5, 6.5, 5.5, INTR.
+103 | B | 1 | When CY = 1 | JC = Jump if Carry.
+104 | B | 1 | Complements every bit of the accumulator | CMA gives the 1's complement of A.
+105 | D | 3 | Overflow (OV) | The 8085 has S, Z, AC, P and CY only.
+106 | C | 2 | 83H | 7FH - FCH = 83H (modulo 256).
+107 | B | 1 | Implied | The operand (A) is implied by the opcode.
+108 | A | 0 | H | PUSH takes B, D, H or PSW (written PUSH H).
+109 | A | 0 | 12H | 80H + 92H = 112H, so A keeps 12H.
+110 | D | 3 | 5 | Sign, Zero, Auxiliary Carry, Parity and Carry.
+111 | D | 3 | DAD B | DAD (16-bit add) changes CY and nothing else.
+112 | A | 0 | 0038H | 7 x 8 = 56 = 0038H.
+113 | D | 3 | AD0-AD7 | The low address byte and the data share AD0-AD7.
+114 | C | 2 | Exchanges HL with the top two bytes of the stack | L <-> (SP) and H <-> (SP+1).
+115 | C | 2 | Both are reset to 0 | ORA and XRA clear CY and AC.
+116 | A | 0 | 0.83 us | 5 T-states / 6 MHz = 0.83 us.
+117 | A | 0 | When there is a carry out of bit 7 | CY is the 9th bit of the result.
+118 | D | 3 | Leaves A unchanged but updates the flags and clears CY | A OR A = A; it is often used to test A.
+119 | C | 2 | 2056H | MOV M,A is 1 byte(s) long, so the next address is 2055H + 1 = 2056H.
+120 | A | 0 | BBH | Rotate left through carry: 11011101 with CY=1 gives 10111011.
+121 | B | 1 | The address of the next instruction to fetch | PC is incremented as each byte is fetched.
+122 | C | 2 | When S = 1 (result negative) | JM = Jump if Minus.
+123 | C | 2 | 8 bits | The 8085 is an 8-bit microprocessor with an 8-bit data bus.
+124 | A | 0 | 64 KB | 2^16 = 65,536 bytes = 64 KB.
+125 | C | 2 | DAD | DAD adds a register pair to HL.
+126 | D | 3 | Register | Both operands are registers.
+127 | B | 1 | Rotates A right through the Carry flag | CY becomes bit 7 and bit 0 becomes the new CY.
+128 | A | 0 | CY = 0, Z = 0 | CMP computes A - B without storing it: A > B, so CY = 0 and Z = 0.
+129 | D | 3 | CY = 1, Z = 1 | FFH + 01H = 100H: carry out = 1, 8-bit result 00H so Z = 1.
+130 | B | 1 | Zero (Z) | A - B = 0, so Z = 1.
+131 | A | 0 | 256 | The port address is 8 bits wide.
+132 | B | 1 | D7 | Order: S Z x AC x P x CY (D7 to D0).
+133 | C | 2 | Reads a byte from I/O port 80H into A | IN uses an 8-bit port address.
+134 | D | 3 | F4H | 8DH + 67H = F4H, so A keeps the low byte F4H.
+135 | D | 3 | Stores A at memory location 2050H | STA uses direct addressing.
+136 | D | 3 | 0018H | RST n jumps to 8 x n, so 3 x 8 = 24 = 0018H.
+137 | D | 3 | 16 bits | A 16-bit address bus gives 2^16 locations.
+138 | C | 2 | 3 bytes | LDA 2050H is a 3-byte instruction.
+139 | C | 2 | 20H | 11011111 complemented is 00100000 = 20H.
+140 | D | 3 | Reads interrupt masks and serial input from SID into A | RIM loads interrupt status and the SID bit into A.
+141 | B | 1 | 11100001 | E1H = 11100001.
+142 | B | 1 | The time taken to fetch and execute one instruction | It consists of one or more machine cycles.
+143 | A | 0 | Downward, towards lower addresses | PUSH decrements SP and POP increments it.
+144 | D | 3 | H = 32H, L = F1H | The high byte 32H goes to H and the low byte F1H to L.
+145 | A | 0 | H = 43H, L = 56H | The high byte 43H goes to H and the low byte 56H to L.
+146 | C | 2 | WR | WR is active low.
+147 | B | 1 | All flags except Carry | DCR affects S, Z, AC and P.
+148 | A | 0 | 3 MHz | The crystal frequency is divided by 2 internally.
+149 | B | 1 | 2CH | 2BH + 1 = 2CH (wraps around at FFH; CY is not affected).
+150 | D | 3 | 0DH | 0EH - 1 = 0DH (wraps around at 00H; CY is not affected).
+151 | A | 0 | C3H | XRA B performs a bitwise XOR: 10111100 XOR 01111111 = 11000011.
+152 | D | 3 | When the result is zero | Z = 1 only for a 00H result.
+153 | C | 2 | CY = 1, Z = 0 | 72H + C5H = 137H: carry out = 1, 8-bit result 37H so Z = 0.
+154 | A | 0 | SBB | SBB = Subtract with Borrow.
+155 | C | 2 | 10 | OUT 80H needs 10 T-states.
+156 | C | 2 | 002CH | RST 5.5 vectors to 002CH.
+157 | B | 1 | +5 V | The 8085 runs from a single +5 V supply.
+158 | B | 1 | 1 us | 6 T-states / 6 MHz = 1 us.
+159 | B | 1 | Only an opcode fetch; no other machine cycle | NOP needs a single machine cycle.
+160 | B | 1 | 7FFEH | Each PUSH decrements SP by 2: 8000H - 2 = 7FFEH.
+161 | B | 1 | TRAP | TRAP is non-maskable.
+162 | A | 0 | CPI | CPI data compares without changing A.
+163 | C | 2 | INX | INX B/D/H/SP.
+164 | B | 1 | 2FFEH | 2FFFH - 1 = 2FFEH.
+165 | C | 2 | 0034H | RST 6.5 vectors to 0034H.
+166 | D | 3 | F9H | F0H - F7H = F9H (modulo 256).
+167 | B | 1 | PCHL | PCHL (E9H) jumps to the address in HL.
+168 | C | 2 | H = 7FH, L = 5DH | The high byte 7FH goes to H and the low byte 5DH to L.
+169 | B | 1 | 26 | Add the T-states: 7 + 10 + 4 + 5 = 26.
+170 | A | 0 | 00000000 | 00H = 00000000.
+171 | A | 0 | CY = 0, Z = 0 | CMP computes A - B without storing it: A > B, so CY = 0 and Z = 0.
+172 | B | 1 | 1.75 us | 7 T-states / 4 MHz = 1.75 us.
+173 | A | 0 | Whether the current operation addresses I/O or memory | High means I/O, low means memory.
+174 | D | 3 | H = 20H, L = 50H | The high byte goes to H and the low byte to L.
+175 | A | 0 | CAH | 1's complement C9H plus 1 = CAH.
+176 | A | 0 | 1 byte | INX H is a 1-byte instruction.
+177 | B | 1 | 2 bytes | ADI 05H is a 2-byte instruction.
+178 | D | 3 | 7FH | Split into nibbles 0111 1111 = 7FH.
+179 | C | 2 | Loads A with the contents of memory location 2050H | LDA uses direct addressing.
+180 | A | 0 | Writes A to I/O port 80H | OUT sends the accumulator to the port.
+181 | D | 3 | The memory location whose address is in HL | M is a pseudo-register for the byte at the address in HL.
+182 | A | 0 | 40 | The 8085 comes in a 40-pin DIP package.
+183 | C | 2 | Rotates A left; bit 7 goes to bit 0 and to CY | RLC rotates without including CY in the loop.
+184 | D | 3 | Rotates A right; bit 0 goes to bit 7 and to CY | RRC does not include CY in the loop.
+185 | B | 1 | 4 | Most opcode fetches take 4 T-states (a few take 6).
+186 | C | 2 | D6 | Z is bit D6.
+187 | A | 0 | The address of the top of the stack | SP is a 16-bit register pointing to the stack top.
+188 | D | 3 | STC | STC = Set Carry.
+189 | B | 1 | 28 | Add the T-states: 13 + 4 + 6 + 5 = 28.
+190 | C | 2 | F0H | 00H + F0H = F0H, so A keeps the low byte F0H.
+191 | A | 0 | 96H | 35H + 61H = 96H, so A keeps 96H.
+192 | D | 3 | S = 1, P = 1 | Result 87H = 10000111: bit 7 = 1, and it has 4 one-bits so P = 1.
+193 | D | 3 | A | Register A holds one operand and the result of most ALU operations.
+194 | B | 1 | 6 bytes | Add the sizes: 1 + 3 + 1 + 1 = 6.
+195 | A | 0 | When CY = 0 | JNC = Jump if No Carry.
+196 | A | 0 | Auxiliary Carry (AC) | No jump instruction tests AC; DAA uses it for BCD correction.
+197 | D | 3 | C8H | B9H + 0FH = C8H, so A keeps C8H.
+198 | A | 0 | Nothing except use 4 T-states | NOP (00H) is a 1-byte no-operation instruction.
+199 | B | 1 | Adjusts A to a valid BCD value after a BCD addition | DAA corrects the result using CY and AC.
+200 | C | 2 | When P = 1 (even parity) | JPE = Jump if Parity Even.
